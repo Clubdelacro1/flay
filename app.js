@@ -33,6 +33,7 @@ const FIELDS = {
   enteraste: "entry.1841219614",
   invito: "entry.735253966",
   opcion: "entry.369849225",
+  beca: "entry.514737008",
   pago: "entry.822253862",
   origen: "entry.1436939125",
   dieta: "entry.588393791",
@@ -249,6 +250,15 @@ if (INSTAGRAM_POSTS.length) {
 
 // ---------- inscripción ----------
 const form = document.getElementById("form");
+// beca: si elige "Gané la beca", aparece el campo para escribir cuál (obligatorio solo en ese caso)
+const becaFld = document.getElementById("becaFld");
+const syncBeca = () => {
+  const on = !!form.querySelector("input[name=opcion][data-plan=beca]:checked");
+  becaFld.style.display = on ? "" : "none";
+  becaFld.querySelector("input").required = on;
+};
+form.querySelectorAll("input[name=opcion]").forEach(r => r.addEventListener("change", syncBeca));
+document.querySelectorAll('a[href="#inscripcion"], [data-open]').forEach(a => a.addEventListener("click", () => setTimeout(syncBeca)));
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
   const err = document.getElementById("err");
