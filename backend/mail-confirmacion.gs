@@ -28,9 +28,21 @@ function alInscribirse(e) {
 
   const nombre = (get("nombre").split(/\s+/)[0] || "").replace(/^./, c => c.toUpperCase());
   const opcion = get("opciones de precios");
+  const esBeca = /beca|scholarship/i.test(opcion);
+  const cualBeca = get("si ganaste la beca");
   let plan = opcion;
   if (/^1550/.test(opcion)) plan = "Camping · USD 1.550";
   else if (/^1750/.test(opcion)) plan = "Habitación compartida en la posada · USD 1.750";
+  else if (esBeca) plan = cualBeca ? "Beca · " + cualBeca : "Beca";
+  const planTexto = plan;
+  plan = escapar_(plan);
+
+  const queSigue = esBeca
+    ? `<p><b>¿Qué sigue?</b> ¡Felicitaciones por tu beca! En los próximos días te escribimos para confirmarla y contarte los próximos pasos.</p>`
+    : `<p><b>¿Qué sigue?</b> En los próximos días te escribimos con los datos de pago. Con la <b>seña de USD 300</b> congelás el precio y tu lugar queda reservado.</p>`;
+  const queSigueTexto = esBeca
+    ? "¡Felicitaciones por tu beca! En los próximos días te escribimos para confirmarla y contarte los próximos pasos."
+    : "En los próximos días te escribimos con los datos de pago; con la seña de USD 300 congelás el precio.";
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#2b2540;line-height:1.55">
@@ -46,7 +58,7 @@ function alInscribirse(e) {
         <tr><td style="padding:7px 0;color:#7a7390;border-top:1px solid #e6e0f5">Lugar</td><td style="padding:7px 0;text-align:right;border-top:1px solid #e6e0f5"><b>Casa Buda, Traslasierra (Córdoba)</b></td></tr>
         ${plan ? `<tr><td style="padding:7px 0;color:#7a7390;border-top:1px solid #e6e0f5">Elegiste</td><td style="padding:7px 0;text-align:right;border-top:1px solid #e6e0f5"><b>${plan}</b></td></tr>` : ""}
       </table>
-      <p><b>¿Qué sigue?</b> En los próximos días te escribimos con los datos de pago. Con la <b>seña de USD 300</b> congelás el precio y tu lugar queda reservado.</p>
+      ${queSigue}
       <p>Si tenés cualquier duda, respondé este mail o escribinos por WhatsApp:<br>
         Coni · <a href="https://wa.me/5491138948106" style="color:#7d6bb3">+54 9 11 3894-8106</a><br>
         Rober · <a href="https://wa.me/5491123357818" style="color:#7d6bb3">+54 9 11 2335-7818</a></p>
@@ -60,6 +72,10 @@ function alInscribirse(e) {
     subject: "¡Bienvenidx a FLAY 2027! Recibimos tu inscripción",
     name: "FLAY · Formación Latinoamericana de Acroyoga",
     htmlBody: html,
-    body: `Hola${nombre ? " " + nombre : ""}: recibimos tu inscripción a FLAY 2027 (3 al 14 de febrero, Casa Buda, Traslasierra). ${plan ? "Elegiste: " + plan + ". " : ""}En los próximos días te escribimos con los datos de pago; con la seña de USD 300 congelás el precio. Dudas: respondé este mail o WhatsApp Coni +54 9 11 3894-8106 / Rober +54 9 11 2335-7818. ¡Nos vemos en las sierras! Equipo FLAY`,
+    body: `Hola${nombre ? " " + nombre : ""}: recibimos tu inscripción a FLAY 2027 (3 al 14 de febrero, Casa Buda, Traslasierra). ${planTexto ? "Elegiste: " + planTexto + ". " : ""}${queSigueTexto} Dudas: respondé este mail o WhatsApp Coni +54 9 11 3894-8106 / Rober +54 9 11 2335-7818. ¡Nos vemos en las sierras! Equipo FLAY`,
   });
+}
+
+function escapar_(s) {
+  return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
