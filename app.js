@@ -255,7 +255,8 @@ const becaFld = document.getElementById("becaFld");
 const syncBeca = () => {
   const on = !!form.querySelector("input[name=opcion][data-plan=beca]:checked");
   becaFld.style.display = on ? "" : "none";
-  becaFld.querySelector("input").required = on;
+  becaFld.querySelector("input[name=beca]").required = on;
+  becaFld.querySelector("input[name=becaAloj]").required = on; // con uno alcanza: el grupo queda obligatorio
 };
 form.querySelectorAll("input[name=opcion]").forEach(r => r.addEventListener("change", syncBeca));
 document.querySelectorAll('a[href="#inscripcion"], [data-open]').forEach(a => a.addEventListener("click", () => setTimeout(syncBeca)));
@@ -278,6 +279,7 @@ form.addEventListener("submit", async ev => {
     if (k === "acepto") { if (fd.get("acepto")) body.append(entry, "acepto/ agree"); continue; }
     let v = (fd.get(k) || "").toString().trim();
     if (k === "whatsapp") v = v.replace(/[^0-9]/g, ""); // el formulario solo acepta números
+    if (k === "beca" && v && fd.get("becaAloj")) v += " · Alojamiento: " + fd.get("becaAloj"); // va en la misma pregunta del Google Form
     if (v) body.append(entry, v);
   }
 
