@@ -39,10 +39,10 @@ function alInscribirse(e) {
 
   const queSigue = esBeca
     ? `<p><b>¿Qué sigue?</b> ¡Felicitaciones por tu beca! En los próximos días te escribimos para confirmarla y contarte los próximos pasos.</p>`
-    : `<p><b>¿Qué sigue?</b> En los próximos días te escribimos con los datos de pago. Con la <b>seña de USD 300</b> congelás el precio y tu lugar queda reservado.</p>`;
+    : `<p><b>¿Qué sigue?</b> Con la <b>seña de USD 300</b> congelás el precio y tu lugar queda reservado. Transferila a una de estas cuentas y mandanos el comprobante por WhatsApp:</p>` + cuentasHtml_();
   const queSigueTexto = esBeca
     ? "¡Felicitaciones por tu beca! En los próximos días te escribimos para confirmarla y contarte los próximos pasos."
-    : "En los próximos días te escribimos con los datos de pago; con la seña de USD 300 congelás el precio.";
+    : "Con la seña de USD 300 congelás el precio y reservás tu lugar. Transferila a una de estas cuentas y mandanos el comprobante por WhatsApp.\n\n" + cuentasTexto_() + "\n";
 
   const html = `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:auto;color:#2b2540;line-height:1.55">
@@ -74,6 +74,35 @@ function alInscribirse(e) {
     htmlBody: html,
     body: `Hola${nombre ? " " + nombre : ""}: recibimos tu inscripción a FLAY 2027 (3 al 14 de febrero, Casa Buda, Traslasierra). ${planTexto ? "Elegiste: " + planTexto + ". " : ""}${queSigueTexto} Dudas: respondé este mail o WhatsApp Coni +54 9 11 3894-8106 / Rober +54 9 11 2335-7818. ¡Nos vemos en las sierras! Equipo FLAY`,
   });
+}
+
+// Cuentas para la seña (las mismas que muestra la web al terminar la inscripción)
+const CUENTAS = [
+  { titulo: "Desde Argentina, en pesos", nota: "Al dólar blue del día. Consultanos el monto antes de transferir.",
+    filas: [["Alias", "BOLSO.TÍTULO.MUNDO"], ["Titular", "Sonia Gisela Parodi"]] },
+  { titulo: "Desde Argentina, en dólares", nota: "",
+    filas: [["Titular", "Roberto Leonardo Varela"], ["Banco", "Brubank"], ["CBU", "1430001714034104730036"],
+            ["Alias", "rvarela.usd.bru.9478"], ["N.º de cuenta", "1403410473003"], ["CUIT", "20-33633098-0"]] },
+  { titulo: "Desde el exterior, en dólares", nota: "Cuenta en EE.UU.: transferencia ACH o wire. Desde fuera de EE.UU. recomendamos Wise.",
+    filas: [["Destinatario", "Roberto Varela"], ["Banco", "Lead Bank"], ["N.º de cuenta", "216674180664"],
+            ["Routing (ABA)", "101019644"], ["Tipo de cuenta", "Checking"],
+            ["Dirección", "Martina Chapanay 0015, Salsipuedes, Córdoba X5113, Argentina"]] },
+];
+
+function cuentasHtml_() {
+  return CUENTAS.map(c => `
+      <div style="background:#fff;border:1px solid #e6e0f5;border-radius:12px;padding:14px 18px;margin:12px 0">
+        <div style="font-weight:bold;font-size:15px">${c.titulo}</div>
+        ${c.nota ? `<div style="font-size:13px;color:#7a7390;margin-top:2px">${c.nota}</div>` : ""}
+        <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:6px">
+          ${c.filas.map(([k, v]) => `<tr><td style="padding:5px 0;color:#7a7390;border-top:1px solid #f0ecfa">${k}</td><td style="padding:5px 0;text-align:right;border-top:1px solid #f0ecfa"><b>${v}</b></td></tr>`).join("")}
+        </table>
+      </div>`).join("");
+}
+
+function cuentasTexto_() {
+  return CUENTAS.map(c => c.titulo.toUpperCase() + (c.nota ? " (" + c.nota + ")" : "") + "\n" +
+    c.filas.map(([k, v]) => k + ": " + v).join("\n")).join("\n\n");
 }
 
 function escapar_(s) {

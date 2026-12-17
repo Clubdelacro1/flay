@@ -260,6 +260,13 @@ const syncBeca = () => {
 };
 form.querySelectorAll("input[name=opcion]").forEach(r => r.addEventListener("change", syncBeca));
 document.querySelectorAll('a[href="#inscripcion"], [data-open]').forEach(a => a.addEventListener("click", () => setTimeout(syncBeca)));
+// datos de pago: botón "Copiar"
+document.querySelectorAll(".bank .copy").forEach(b => b.addEventListener("click", () => {
+  const txt = b.parentElement.querySelector(".cp").textContent.trim(), orig = b.textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => {
+    b.textContent = T("¡Copiado!", "Copied!"); setTimeout(() => b.textContent = orig, 1800);
+  }).catch(() => {});
+}));
 form.addEventListener("submit", async ev => {
   ev.preventDefault();
   const err = document.getElementById("err");
@@ -286,6 +293,8 @@ form.addEventListener("submit", async ev => {
   try {
     await fetch(FORM_URL, { method: "POST", mode: "no-cors", body });
     form.style.display = "none";
+    // con beca no se paga la seña todavía: no mostramos las cuentas
+    if (fd.get("opcion") && /beca/i.test(fd.get("opcion"))) document.getElementById("payBox").style.display = "none";
     document.getElementById("formOk").classList.add("show");
     modal.querySelector(".modal-panel").scrollTo({ top: 0, behavior: "smooth" });
   } catch (e) {

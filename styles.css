@@ -493,3 +493,17 @@ footer.motif::after{opacity:.08;left:auto;right:var(--pad);top:70px;transform:no
 /* selector de idioma ES / EN */
 .menu a.lang{font-weight:600;letter-spacing:.08em;background:rgba(255,255,255,.14)}
 .end a[hreflang]{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* datos de pago al terminar la inscripción */
+.payinfo{text-align:left;margin:30px auto 0;max-width:560px}
+.payinfo .payinfo-intro{text-align:center}
+.payinfo .payinfo-intro a{color:var(--lav-deep);font-weight:600}
+.bank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.bank h4{font-size:16px;font-weight:600;margin-bottom:4px}
+.bank .bank-note{font-size:14px;margin:0 0 6px}
+.bank .row{display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.bank .row:first-of-type{border-top:0}
+.bank .row>span{color:var(--muted);font-size:13px}
+.bank .row b{font-weight:600;word-break:break-word;text-align:right}
+.bank .copy{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;margin-left:10px}
+.bank .copy:hover{border-color:var(--lav)}
