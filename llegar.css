@@ -1,0 +1,63 @@
+/* Página "Cómo llegar a Casa Buda" (/llegar y /en/arrive) */
+body.go{background:var(--paper)}
+.go-top{background:var(--lav);color:#fff;padding:0 var(--pad) 40px}
+.go-bar{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:72px}
+.go-logo img{height:38px;width:auto}
+.go-lang{color:#fff;text-decoration:none;font-size:14px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px}
+.go-head{max-width:760px;margin:0 auto;padding-top:18px}
+.go-head h1{font-weight:300;font-size:clamp(36px,7vw,58px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 10px}
+.go-head h1 b{font-weight:600}
+.go-head p{opacity:.92;font-weight:300}
+.go-facts{display:flex;gap:14px 34px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.3)}
+.go-facts small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.go-facts b{display:block;font-weight:500;font-size:18px}
+
+.go-main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.go-alert{background:#FFF4D6;border:1px solid #F0D58A;border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.55;margin-top:-4px}
+.go-alert b{display:block;margin-bottom:4px}
+
+.go-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
+.go-pick p{grid-column:1/-1;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--lav-deep)}
+.go-pick a{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;font-weight:500;font-size:15px;line-height:1.25}
+.go-pick a:hover{border-color:var(--lav)}
+.go-pick span{font-size:22px}
+.go-pick a:last-child{grid-column:1/-1;justify-content:center;background:var(--lav);color:#fff;border-color:var(--lav)}
+
+.go-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;margin-top:18px;scroll-margin-top:16px}
+.go-card h2{font-size:clamp(22px,4.5vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.go-card h3{margin:28px 0 12px;font-size:18px}
+.go-card p{margin-bottom:10px}
+.go-card a{color:var(--lav-deep)}
+.go-card .btn{color:#fff}
+.go-card small{display:block;color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+.go-note{background:var(--lav-soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
+
+.go-steps{list-style:none;counter-reset:s}
+.go-steps li{counter-increment:s;position:relative;padding:0 0 18px 46px}
+.go-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--lav);color:#fff;font-weight:600;display:grid;place-items:center;font-size:15px}
+.go-steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--lav-soft)}
+.go-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 4px;align-items:center}
+.go-links a{font-weight:500}
+
+.go-opts{padding-left:20px}
+.go-opts li{margin-bottom:10px}
+.go-cols{columns:2 240px;column-gap:28px}
+.go-cols li{break-inside:avoid}
+
+.go-route{list-style:none;counter-reset:r;display:grid;gap:14px}
+.go-route li{counter-increment:r;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.go-route img{width:100%;aspect-ratio:531/234;object-fit:cover}
+.go-route div{padding:14px 16px;font-size:15.5px}
+.go-route b{display:block;font-size:17px;margin-bottom:4px}
+.go-route div b:first-child::before{content:counter(r) ". ";color:var(--lav)}
+.go-route div b:not(:first-child){display:inline;font-size:inherit;margin:0}
+.go-route li.no-pic{border-style:dashed}
+
+.go-map{margin-top:22px}
+.go-map img{width:100%;max-width:420px;margin:0 auto;border-radius:14px;border:1px solid var(--line)}
+.go-map figcaption{text-align:center;color:var(--muted);font-size:14px;margin-top:8px}
+
+.go-btns{display:flex;flex-direction:column;gap:10px;margin:14px 0 4px}
+.go-btns .btn{justify-content:center;text-align:center}
+.go-back{display:block;text-align:center;margin-top:22px;font-size:15px}
+@media (min-width:640px){.go-pick{grid-template-columns:repeat(4,1fr)}.go-pick a{flex-direction:column;text-align:center;justify-content:center}.go-card{padding:32px 34px}}
