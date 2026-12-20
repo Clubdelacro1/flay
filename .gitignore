@@ -11,3 +11,6 @@ modelos/
 /*.mp4
 /*.mov
 material/
+
+video/*.MOV
+video/*.mov

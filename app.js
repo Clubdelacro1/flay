@@ -15,7 +15,6 @@ const INSTAGRAM_POSTS = [
   "https://www.instagram.com/reel/DeVCz5PBT_9/",
   "https://www.instagram.com/reel/Da6S8rwoT3b/",
   "https://www.instagram.com/reel/DaObMx9op_t/",
-  "https://www.instagram.com/reel/DQE51o7jbO5/",
   "https://www.instagram.com/p/DeAcPdtFn7M/",
 ];
 
@@ -314,3 +313,24 @@ const secIO = new IntersectionObserver(es => es.forEach(e => {
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) secIO.observe(s); });
 const topIO = new IntersectionObserver(es => { if (es[0].isIntersecting) navLinks.forEach(a => a.classList.remove("active")); }, { rootMargin: "-45% 0px -50% 0px" });
 topIO.observe(document.getElementById("top"));
+
+// ---------- Videos "FLAY en movimiento" (carrusel) ----------
+{
+  const vids = [...document.querySelectorAll(".vbox video")];
+  const dots = [...document.querySelectorAll(".vdots i")];
+  if (vids.length > 1) {
+    let cur = 0;
+    const go = n => {
+      vids[cur].pause();
+      vids[cur].classList.remove("on"); dots[cur]?.classList.remove("on");
+      cur = (n + vids.length) % vids.length;
+      vids[cur].classList.add("on"); dots[cur]?.classList.add("on");
+    };
+    document.querySelector(".vprev")?.addEventListener("click", () => go(cur - 1));
+    document.querySelector(".vnext")?.addEventListener("click", () => go(cur + 1));
+    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
+    vids.forEach((v, k) => v.addEventListener("ended", () => {
+      if (k === cur && cur < vids.length - 1) { go(cur + 1); vids[cur].play().catch(() => {}); }
+    }));
+  }
+}

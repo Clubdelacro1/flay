@@ -91,6 +91,16 @@ section{padding:clamp(72px,10vw,140px) 0}
 .vbox{width:min(400px,100%);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 40px 80px -30px rgba(35,38,63,.55);justify-self:center}
 .vbox video{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:980px){.vgrid{grid-template-columns:1fr}}
+.vwrap{width:min(400px,100%);justify-self:center}
+.vwrap .vbox{width:100%;position:relative}
+.vwrap .vbox video{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .4s}
+.vwrap .vbox video.on{opacity:1;pointer-events:auto}
+.vnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.vnav button{width:46px;height:46px;border-radius:50%;border:0;background:var(--lav);color:#fff;font-size:26px;line-height:1;cursor:pointer;transition:background .2s}
+.vnav button:hover{background:var(--lav-deep)}
+.vdots{display:flex;gap:8px}
+.vdots i{width:9px;height:9px;border-radius:50%;background:var(--lav);opacity:.3;cursor:pointer;transition:opacity .2s}
+.vdots i.on{opacity:1}
 .yt{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;cursor:pointer}
 .yt img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .3s,transform .6s}
 .yt:hover img{opacity:1;transform:scale(1.02)}
