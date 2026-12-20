@@ -15,6 +15,7 @@ const INSTAGRAM_POSTS = [
   "https://www.instagram.com/reel/DeVCz5PBT_9/",
   "https://www.instagram.com/reel/Da6S8rwoT3b/",
   "https://www.instagram.com/reel/DaObMx9op_t/",
+  "https://www.instagram.com/reel/DQE51o7jbO5/",
   "https://www.instagram.com/p/DeAcPdtFn7M/",
 ];
 
