@@ -313,24 +313,8 @@ const secIO = new IntersectionObserver(es => es.forEach(e => {
 navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) secIO.observe(s); });
 const topIO = new IntersectionObserver(es => { if (es[0].isIntersecting) navLinks.forEach(a => a.classList.remove("active")); }, { rootMargin: "-45% 0px -50% 0px" });
 topIO.observe(document.getElementById("top"));
-
-// ---------- Videos "FLAY en movimiento" (carrusel) ----------
+// ---------- Videos "FLAY en movimiento": si arranca uno, se pausa el otro ----------
 {
-  const vids = [...document.querySelectorAll(".vbox video")];
-  const dots = [...document.querySelectorAll(".vdots i")];
-  if (vids.length > 1) {
-    let cur = 0;
-    const go = n => {
-      vids[cur].pause();
-      vids[cur].classList.remove("on"); dots[cur]?.classList.remove("on");
-      cur = (n + vids.length) % vids.length;
-      vids[cur].classList.add("on"); dots[cur]?.classList.add("on");
-    };
-    document.querySelector(".vprev")?.addEventListener("click", () => go(cur - 1));
-    document.querySelector(".vnext")?.addEventListener("click", () => go(cur + 1));
-    dots.forEach((d, k) => d.addEventListener("click", () => go(k)));
-    vids.forEach((v, k) => v.addEventListener("ended", () => {
-      if (k === cur && cur < vids.length - 1) { go(cur + 1); vids[cur].play().catch(() => {}); }
-    }));
-  }
+  const vids = [...document.querySelectorAll(".vpair video")];
+  vids.forEach(v => v.addEventListener("play", () => vids.forEach(o => o !== v && o.pause())));
 }
